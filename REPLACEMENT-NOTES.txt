@@ -1,0 +1,21 @@
+L-TUTOR FINAL REFINEMENT REPLACEMENTS
+
+Replace the files in this package in your existing L-TUTOR folder:
+
+login.css
+footer.css
+footer.js
+index.html
+about.html
+contact.html
+news.html
+public-courses.html
+lecturers.html
+lecturer-profile.html
+
+Changes:
+- Restored the white/purple outlined Create Student Account button.
+- Kept password eye icons inside both login password fields.
+- Refined the student/admin flip switch and attached it to the login board.
+- Added a unified responsive footer across the public website.
+- Footer uses the existing contact details already present in contact.html.

@@ -35,7 +35,24 @@
       const snapshot = await db.collection("lecturers").get();
       lecturers = [];
       snapshot.forEach(doc => lecturers.push({ id: doc.id, ...doc.data() }));
-      lecturers.sort((a,b) => String(a.name || "").localeCompare(String(b.name || "")));
+      lecturers.sort((a,b) => {
+        const isHOD = item => /\b(hod|head\s+of\s+department)\b/i.test(String(item.position || item.administrativePosition || item.role || ""));
+        const hodDifference = Number(isHOD(b)) - Number(isHOD(a));
+        if (hodDifference) return hodDifference;
+        const rankOrder = rank => {
+          const value = String(rank.rank || rank.position || "").toLowerCase();
+          if (/professor/.test(value) && !/associate/.test(value)) return 1;
+          if (/associate professor|reader/.test(value)) return 2;
+          if (/senior lecturer/.test(value)) return 3;
+          if (/lecturer ii|lecturer 2/.test(value)) return 4;
+          if (/lecturer i|lecturer 1/.test(value)) return 5;
+          if (/lecturer/.test(value)) return 6;
+          if (/assistant lecturer/.test(value)) return 7;
+          if (/assistant|technologist/.test(value)) return 8;
+          return 9;
+        };
+        return rankOrder(a) - rankOrder(b) || String(a.name || "").localeCompare(String(b.name || ""));
+      });
       displayLecturers(lecturers);
     } catch (error) {
       console.error(error);
