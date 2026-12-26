@@ -1,0 +1,12 @@
+/* L-TUTOR mobile-first install invitation */
+#ltInstallBanner{position:fixed;z-index:99999;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;max-width:560px;margin:0 auto;padding:12px 14px;background:#fff;color:#24152d;border:1px solid rgba(106,27,154,.16);border-radius:16px;box-shadow:0 12px 36px rgba(24,10,34,.22);display:flex;align-items:center;gap:11px;font-family:inherit;transform:translateY(calc(-100% - 24px));opacity:0;visibility:hidden;transition:transform .32s ease,opacity .32s ease,visibility .32s;}
+#ltInstallBanner.lt-visible{transform:translateY(0);opacity:1;visibility:visible}
+#ltInstallBanner .lt-install-icon{width:48px;height:48px;flex:0 0 48px;border-radius:12px;object-fit:cover;background:#6A1B9A}
+#ltInstallBanner .lt-install-copy{min-width:0;flex:1;line-height:1.25}
+#ltInstallBanner .lt-install-title{display:block;font-size:14px;font-weight:700;color:#321044;margin:0 0 3px}
+#ltInstallBanner .lt-install-subtitle{display:block;font-size:11px;color:#6e6474;line-height:1.35}
+#ltInstallBanner .lt-install-action{border:0;border-radius:999px;background:#6A1B9A;color:#fff;font-size:12px;font-weight:700;padding:10px 13px;white-space:nowrap;cursor:pointer;min-height:38px}
+#ltInstallBanner .lt-install-close{align-self:flex-start;border:0;background:transparent;color:#776b7d;padding:2px 0 2px 3px;font-size:20px;line-height:1;cursor:pointer}
+#ltInstallBanner button:focus-visible{outline:3px solid #d7b5ef;outline-offset:2px}
+@media(min-width:700px){#ltInstallBanner{left:auto;right:20px;margin:0;width:420px}}
+@media(prefers-reduced-motion:reduce){#ltInstallBanner{transition:none}}

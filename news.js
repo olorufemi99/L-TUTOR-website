@@ -166,10 +166,7 @@
         const image = news.imageUrl || news.imageURL || news.image || "";
         return `<article class="announcement-card news-card" data-news-id="${safe(news.id)}" role="link" tabindex="0" aria-label="Read ${safe(news.title || "news")}">
           ${image ? `<div class="home-news-image" style="--news-image-bg:url('${safe(image)}')"><img src="${safe(image)}" alt="${safe(news.title || "News")}" loading="lazy"></div>` : ""}
-          <div class="home-news-category">${safe(news.category || "News")}</div>
           <h3>${safe(news.title || "Untitled News")}</h3>
-          <p>${safe(news.content || news.message || "")}</p>
-          <small><i class="fa-solid fa-calendar"></i> ${safe(formatDate(news))}</small>
         </article>`;
       });
 

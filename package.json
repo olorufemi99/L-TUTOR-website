@@ -1,0 +1,19 @@
+{
+  "name": "ltutor-android-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "L-TUTOR native Android application wrapper",
+  "scripts": {
+    "build:web": "node scripts/prepare-web.js",
+    "android:sync": "npm run build:web && npx cap sync android",
+    "android:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "@capacitor/assets": "^3.0.5"
+  }
+}

@@ -156,12 +156,12 @@ function loadPastQuestionsModule(){
 
 
                     <h4>
-                        Upload PDF / DOCX
+                        Upload PDF / DOCX / Images
                     </h4>
 
 
                     <p>
-                        Click here to choose file
+                        Choose a PDF, Word document, or image (JPG, PNG, WEBP)
                     </p>
 
                 </label>
@@ -534,10 +534,13 @@ function loadPastQuestions(){
 
                             <span class="file-name">
 
-                                <i class="
-                                    fa-solid
-                                    fa-file-pdf
-                                "></i>
+                                <i class="fa-solid ${
+                                    getAdminPastQuestionType(past) === "image"
+                                    ? "fa-file-image"
+                                    : getAdminPastQuestionType(past) === "pdf"
+                                      ? "fa-file-pdf"
+                                      : "fa-file-word"
+                                }"></i>
 
                                 ${escapeAdminPastText(
                                     fileName
@@ -555,7 +558,7 @@ function loadPastQuestions(){
                                 ? `
                                     <button
                                         class="table-preview-btn"
-                                        onclick="previewAdminFile('${escapeAdminPastAttribute(past.fileUrl || past.fileURL)}','${escapeAdminPastAttribute(past.fileName || 'Past Question')}','pdf')"
+                                        onclick="previewAdminFile('${escapeAdminPastAttribute(past.fileUrl || past.fileURL)}','${escapeAdminPastAttribute(past.fileName || 'Past Question')}','${getAdminPastQuestionType(past)}')"
                                     >
                                         <i class="fa-solid fa-eye"></i>
                                         Preview
@@ -789,9 +792,8 @@ async function savePastQuestion(){
 
 
         const allowedExtensions = [
-            "pdf",
-            "doc",
-            "docx"
+            "pdf", "doc", "docx",
+            "jpg", "jpeg", "png", "gif", "webp", "bmp"
         ];
 
 
@@ -802,7 +804,7 @@ async function savePastQuestion(){
         ){
 
             showWarning(
-                "Only PDF, DOC and DOCX files are allowed."
+                "Please upload a PDF, DOC, DOCX, JPG, PNG, GIF, WEBP or BMP file."
             );
 
             return;
@@ -1352,6 +1354,66 @@ function searchPastQuestions(){
             : "none";
 
     });
+
+}
+
+
+// ======================================
+// DETERMINE FILE TYPE FOR ADMIN TABLE
+// ======================================
+
+function getAdminPastQuestionType(past){
+
+    if(!past){
+        return "doc";
+    }
+
+    const fileName =
+        String(
+            past.fileName || ""
+        ).toLowerCase();
+
+    const fileType =
+        String(
+            past.fileType || ""
+        ).toLowerCase();
+
+    const fileUrl =
+        String(
+            past.fileUrl ||
+            past.fileURL ||
+            ""
+        ).toLowerCase();
+
+
+    // Images
+    if(
+        fileType.startsWith("image/") ||
+        fileName.endsWith(".jpg") ||
+        fileName.endsWith(".jpeg") ||
+        fileName.endsWith(".png") ||
+        fileName.endsWith(".gif") ||
+        fileName.endsWith(".webp") ||
+        fileName.endsWith(".bmp") ||
+        fileName.endsWith(".svg") ||
+        /\.(png|jpe?g|gif|webp|bmp|svg)(\?|$)/i.test(fileUrl)
+    ){
+        return "image";
+    }
+
+
+    // PDF
+    if(
+        fileType.includes("pdf") ||
+        fileName.endsWith(".pdf") ||
+        /\.pdf(\?|$)/i.test(fileUrl)
+    ){
+        return "pdf";
+    }
+
+
+    // DOC / DOCX / other documents
+    return "doc";
 
 }
 

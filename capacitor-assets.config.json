@@ -1,0 +1,8 @@
+{
+  "icon": "assets/icon-only.png",
+  "splash": "assets/splash.png",
+  "android": {
+    "iconBackgroundColor": "#6A1B9A",
+    "splashBackgroundColor": "#6A1B9A"
+  }
+}

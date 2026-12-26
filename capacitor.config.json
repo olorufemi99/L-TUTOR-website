@@ -1,0 +1,10 @@
+{
+  "appId": "ng.com.ltutor.app",
+  "appName": "L-TUTOR",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

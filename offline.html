@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#6A1B9A"><title>L-TUTOR — Offline</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7f1fc;color:#281333;font-family:Arial,sans-serif;padding:24px}.panel{max-width:420px;text-align:center;background:#fff;padding:32px 24px;border-radius:20px;box-shadow:0 12px 36px #32104418}.panel img{width:112px;height:112px;object-fit:cover;border-radius:20px}.panel h1{font-size:24px;margin:18px 0 8px}.panel p{color:#716779;line-height:1.6}.panel button{border:0;border-radius:30px;background:#6A1B9A;color:#fff;padding:12px 22px;font-weight:700}</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" href="/images/icon-192.png">
+<meta name="application-name" content="L-TUTOR">
+<meta name="apple-mobile-web-app-title" content="L-TUTOR">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#6A1B9A">
+<link rel="stylesheet" href="/install-banner.css">
+</head><body><main class="panel"><img src="/images/icon-192.png" alt="L-TUTOR"><h1>You’re currently offline</h1><p>L-TUTOR needs an internet connection to load your courses and securely connect to your account. Please reconnect and try again.</p><button onclick="location.reload()">Try again</button></main><script src="/install-banner.js" defer></script>
+<script>if(!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())&&"serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/service-worker.js",{scope:"/"}).catch(function(error){console.warn("L-TUTOR offline support unavailable:",error);});});}</script>
+</body></html>

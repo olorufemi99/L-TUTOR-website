@@ -1,0 +1,38 @@
+/* L-TUTOR PWA install control */
+.lt-install-app {
+  position: fixed;
+  z-index: 9998;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 19px;
+  background: #6a1b9a;
+  color: #fff;
+  box-shadow: 0 5px 22px rgba(44, 12, 65, .25);
+  font: 600 13px/1.2 Poppins, sans-serif;
+  cursor: pointer;
+}
+.lt-install-app:hover { background: #53147b; }
+.lt-install-app span { font-size: 19px; line-height: 12px; }
+.lt-install-app[hidden], .lt-install-message[hidden] { display: none !important; }
+.lt-install-message {
+  position: fixed;
+  z-index: 9999;
+  right: 16px;
+  bottom: 76px;
+  max-width: min(340px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #24132e;
+  color: #fff;
+  box-shadow: 0 5px 22px rgba(0,0,0,.2);
+  font: 500 13px/1.55 Poppins, sans-serif;
+}
+@media (max-width: 480px) {
+  .lt-install-app { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); padding: 12px 16px; }
+  .lt-install-message { right: 12px; bottom: 68px; }
+}

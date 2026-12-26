@@ -173,3 +173,10 @@ animation:fadeUp .5s ease forwards;
 }
 /* Global logo safeguard */
 .logo img{width:32px !important;height:32px !important;max-width:32px !important;max-height:32px !important;object-fit:contain !important;display:block !important;}
+
+/* Desktop student profile avatar with live-status dot */
+.topbar{position:relative;}
+.topbar #ltAccountMount{margin-left:auto;}
+@media(max-width:768px){
+  .topbar #ltAccountMount{align-self:flex-end;margin-left:auto;}
+}

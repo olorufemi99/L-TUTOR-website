@@ -1,0 +1,36 @@
+L-TUTOR — SIX-DIGIT EMAIL VERIFICATION
+
+The registration/forgot-password interface is ready for a real 6-digit OTP.
+Because L-TUTOR is a static site, email delivery must use an email provider.
+This build uses EmailJS from the browser and NEVER stores a private server key.
+
+1. Create an EmailJS account.
+2. Create/connect an email service.
+3. Create a template that accepts:
+   - to_email
+   - email
+   - verification_code
+   - code
+   - purpose
+4. Copy your Service ID, Template ID and Public Key.
+5. Open email-verification.js.
+6. Replace:
+   YOUR_EMAILJS_SERVICE_ID
+   YOUR_EMAILJS_TEMPLATE_ID
+   YOUR_EMAILJS_PUBLIC_KEY
+   with the real values.
+7. Deploy the updated files.
+
+The code is random, 6 digits, expires after 10 minutes and is removed after
+successful verification.
+
+IMPORTANT:
+Do not put an EmailJS private/server API key in the website. The Public Key is
+the only EmailJS key intended for browser-side use.
+
+Forgot-password note:
+Firebase Authentication does not allow a client-side custom 6-digit OTP to
+change an unknown password. After the OTP is verified, this build uses
+Firebase's secure password-reset mechanism. A true OTP -> set-new-password
+flow requires a trusted backend/Cloud Function. Do not implement that with a
+secret key in browser JavaScript.

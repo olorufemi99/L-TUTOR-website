@@ -937,3 +937,19 @@ body.dark-mode .page-header p,
 html.dark-mode body .page-header p {
     color: var(--text2, #cfcfcf) !important;
 }
+
+
+/* L-TUTOR theme picker menu (Light / Dark / Device Default) */
+.lt-theme-picker{position:fixed;right:16px;bottom:16px;z-index:99999;font-family:inherit}
+.lt-theme-picker .lt-theme-toggle{width:48px;height:48px;border:0!important;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#6A1B9A!important;color:#fff!important;box-shadow:0 6px 22px rgba(40,20,60,.25);cursor:pointer;font-size:18px}
+.lt-theme-menu{position:absolute;right:0;bottom:58px;width:220px;padding:8px;background:#fff;color:#242424;border:1px solid #e7e1ec;border-radius:16px;box-shadow:0 12px 34px rgba(0,0,0,.22)}
+.lt-theme-menu[hidden]{display:none!important}
+.lt-theme-menu button{width:100%;display:grid;grid-template-columns:24px 1fr 18px;align-items:center;gap:10px;text-align:left;padding:13px 12px;border:0!important;border-radius:10px;background:transparent!important;color:#29252e!important;font-size:14px;font-weight:500;cursor:pointer}
+.lt-theme-menu button:hover,.lt-theme-menu button[aria-checked="true"]{background:#f1e8f8!important}
+.lt-theme-menu button>i:first-child{font-size:16px;color:#514b58}
+.lt-theme-menu .lt-theme-check{color:#6A1B9A;font-size:13px}
+body.dark-mode .lt-theme-menu{background:#222328;color:#f5f5f5;border-color:#393a40;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+body.dark-mode .lt-theme-menu button{color:#f5f5f5!important}
+body.dark-mode .lt-theme-menu button:hover,body.dark-mode .lt-theme-menu button[aria-checked="true"]{background:#34313a!important}
+body.dark-mode .lt-theme-menu button>i:first-child{color:#e6e0ed}
+@media(max-width:480px){.lt-theme-picker{right:12px;bottom:12px}.lt-theme-picker .lt-theme-toggle{width:44px;height:44px}.lt-theme-menu{width:210px}}

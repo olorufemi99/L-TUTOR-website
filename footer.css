@@ -1,0 +1,71 @@
+/* Shared L-TUTOR / NASLOGOS contact footer */
+.lt-footer {
+  width: 100%;
+  margin-top: 64px;
+  padding: 48px clamp(20px, 6vw, 76px) 20px;
+  background: #6A1B9A;
+  color: #fff;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.lt-footer * { box-sizing: border-box; }
+.lt-footer-inner {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 0.8fr;
+  gap: clamp(26px, 5vw, 64px);
+}
+.lt-footer h3 {
+  margin: 0 0 18px;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 750;
+}
+.lt-footer p, .lt-footer a, .lt-footer span, .lt-footer strong { color: #fff; }
+.lt-footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 17px; }
+.lt-footer-brand img {
+  width: 48px; height: 48px; object-fit: contain; border-radius: 50%;
+  background: #fff; padding: 3px; flex: 0 0 48px;
+}
+.lt-footer-brand strong { display: block; font-size: 22px; line-height: 1.2; font-weight: 800; }
+.lt-footer-brand span { display: block; margin-top: 3px; font-size: 12px; opacity: .86; }
+.lt-footer-description, .lt-footer-social-section p {
+  max-width: 390px; margin: 0; font-size: 14px; line-height: 1.8; opacity: .92;
+}
+.lt-footer-contact-section { min-width: 0; }
+.lt-footer-contact-item {
+  display: flex; align-items: flex-start; gap: 11px; margin: 0 0 15px;
+  text-decoration: none; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere;
+}
+.lt-footer-contact-item:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lt-footer-icon { width: 19px; height: 19px; flex: 0 0 19px; margin-top: 2px; }
+.lt-footer-icon svg, .lt-footer-social-link svg {
+  width: 100%; height: 100%; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.lt-footer-socials { display: flex; align-items: center; gap: 13px; margin-top: 19px; }
+.lt-footer-social-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 11px; border-radius: 50%;
+  color: #6A1B9A !important; background: #fff; text-decoration: none;
+  transition: transform .2s ease, background .2s ease;
+}
+.lt-footer-social-link svg { stroke: #6A1B9A; }
+.lt-footer-social-link:hover { transform: translateY(-3px); background: #f1e5f8; }
+.lt-footer-social-link[aria-label*="WhatsApp"] svg { stroke-width: 1.65; }
+.lt-footer-social-link .lt-footer-icon-fill { fill: #6A1B9A; stroke: none; }
+.lt-footer-handle { display: inline-block; margin-top: 10px; font-size: 13px; opacity: .9; }
+.lt-footer-bottom {
+  width: min(1160px, 100%); margin: 34px auto 0; padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,.3); text-align: center;
+}
+.lt-footer-bottom p { margin: 0; font-size: 12px; line-height: 1.6; opacity: .9; }
+html.dark-mode .lt-footer, body.dark-mode .lt-footer { background: #21142b; }
+@media (max-width: 760px) {
+  .lt-footer { margin-top: 46px; padding: 36px 22px 18px; }
+  .lt-footer-inner { grid-template-columns: 1fr; gap: 27px; }
+  .lt-footer-description { max-width: 100%; }
+  .lt-footer h3 { margin-bottom: 13px; }
+  .lt-footer-bottom { margin-top: 26px; }
+}

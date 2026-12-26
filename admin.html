@@ -9,6 +9,7 @@
 
 <link rel="stylesheet" href="admin.css">
 <link rel="stylesheet" href="admin-video-tutorials.css">
+<link rel="stylesheet" href="account-menu.css">
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
@@ -16,6 +17,17 @@
 
 <link rel="stylesheet" href="final-fixes.css">
 
+
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" href="/images/icon-192.png">
+<meta name="application-name" content="L-TUTOR">
+<meta name="apple-mobile-web-app-title" content="L-TUTOR">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#6A1B9A">
+<link rel="stylesheet" href="/install-banner.css">
 </head>
 
 <body>
@@ -146,6 +158,7 @@
         <h1 id="pageTitle">Dashboard</h1>
 
         <p id="pageSubtitle">Welcome back, Administrator.</p>
+        <div id="ltAccountMount" data-lt-account-mount></div>
 
     </header>
 
@@ -207,7 +220,10 @@
   
 <script src="admin.js"></script>
 <script src="admin-mobile-menu.js"></script>
+<script src="account-menu.js"></script>
 
+<script src="/install-banner.js" defer></script>
+<script>if(!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())&&"serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/service-worker.js",{scope:"/"}).catch(function(error){console.warn("L-TUTOR offline support unavailable:",error);});});}</script>
 </body>
 
 </html>

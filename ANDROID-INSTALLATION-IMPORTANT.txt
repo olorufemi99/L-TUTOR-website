@@ -1,0 +1,28 @@
+L-TUTOR ANDROID APP — DIRECT APK DOWNLOAD FIX
+
+IMPORTANT: This ZIP is the source project. It is NOT the installable Android app.
+The installable file is named L-TUTOR.apk and is produced by the GitHub Actions workflow.
+
+HOW TO BUILD AND GET THE APK
+1. Extract this project ZIP.
+2. Upload the CONTENTS of the L-TUTOR folder to the ROOT of your GitHub repository (the .github folder must be visible at repository root).
+3. Commit and push to the master branch, or open GitHub > Actions and run "Build and publish L-TUTOR Android APK" manually.
+4. Wait until the workflow is green/successful.
+5. Open the repository's Releases page.
+6. Open the newest prerelease named "L-TUTOR Android build ...".
+7. Under Assets, tap L-TUTOR.apk. This is the raw Android installer, not the source ZIP and not the Actions artifact ZIP.
+8. When Android asks, allow your browser/file manager to install unknown apps, then open L-TUTOR.apk and tap Install.
+
+WHY THE PREVIOUS DOWNLOAD DID NOT INSTALL
+GitHub Actions' "Download artifact" button downloads a ZIP archive. Android cannot install a ZIP as an app. This workflow now also publishes the raw L-TUTOR.apk file as a GitHub Release asset, so it can be downloaded directly.
+
+IF ANDROID SAYS APP NOT INSTALLED
+- Uninstall any older L-TUTOR APK/PWA before installing this debug build.
+- Confirm the downloaded filename ends in .apk, not .zip.
+- Check that the download completed fully and the file is not 0 bytes.
+- If installation is blocked, enable "Install unknown apps" for the browser or file manager used to open the APK.
+
+APP BEHAVIOUR
+The native app loads the website files bundled inside the APK. It does not need Chrome to be opened first. Online features such as Firebase login, Firestore, and Cloudinary still require an internet connection.
+
+The APK must still complete the GitHub Actions build and be tested on a real Android device before it can be considered verified.

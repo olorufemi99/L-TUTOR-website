@@ -1253,3 +1253,23 @@ color:#999;
         font-size: 24px;
     }
 }
+
+/* Desktop administrator profile avatar and online indicator */
+.main-content > header{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:4px 18px;
+}
+.main-content > header h1,
+.main-content > header p{width:calc(100% - 82px);}
+.main-content > header #ltAccountMount{
+    position:absolute;
+    top:48px;
+    right:65px;
+}
+.main-content > header{position:relative;min-height:112px;padding-right:100px;}
+@media(max-width:768px){
+    .main-content > header #ltAccountMount{top:18px;right:18px;}
+    .main-content > header{padding-right:75px;}
+}
